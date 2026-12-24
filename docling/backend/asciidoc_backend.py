@@ -554,6 +554,11 @@ class AsciiDocBackend(DeclarativeDocumentBackend):
             # entry starts only after a blank line or another block: inside a
             # paragraph, a "word::" such as "std::" is part of the text.
             elif self._is_description_item(line) and (in_dlist or not text_data):
+                # A list group has no caption slot, so a pending block title goes
+                # in front of the list.
+                caption_data = self._flush_caption_as_paragraph(
+                    doc, caption_data, self._get_current_parent(parents)
+                )
                 text_data, in_dlist, dlist_group, dlist_pending_term = (
                     self._extend_description_list(
                         doc=doc,

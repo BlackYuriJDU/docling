@@ -140,6 +140,21 @@ def test_word_with_colons_inside_a_paragraph_is_not_a_term() -> None:
     ]
 
 
+def test_block_title_stays_in_front_of_its_description_list() -> None:
+    # A list group has no caption slot, so the block title is a paragraph. It
+    # must come before the list, not after its last entry.
+    doc = _convert_adoc(
+        b".Terms\nCPU:: The central processing unit.\n\nAfter the list.\n"
+    )
+
+    assert [item.text for item in doc.texts] == [
+        "Terms",
+        "CPU",
+        "The central processing unit.",
+        "After the list.",
+    ]
+
+
 def test_rowspan_only_cell_specifier_keeps_the_row() -> None:
     # AsciiDoc writes a span as [colspan][.rowspan] followed by "+" or "*", and
     # either number may be omitted, so ".2+" is a rowspan on its own. The cell
